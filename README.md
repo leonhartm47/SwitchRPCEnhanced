@@ -72,7 +72,10 @@ SwitchRPCEnhanced has since evolved in its own direction, building upon the foun
 
 *You can click the "Add Game Cover" button to import box art images to the correct folder `assets/Game Box Arts` these can be shown near the top, to check the images currently in the directory just click on "Local Game Covers", the images must match their "expected filename" in order to display in the app library, this is explained more below...*
 <p>
-<img width="671" height="524" alt="image" src="https://github.com/user-attachments/assets/79ad0ae0-d68a-49e5-90e0-a114277447ad" />
+<img width="671" height="524" alt="image" src="https://github.com/user-attachments/assets/c3580955-d02c-42f2-abbe-1b0c7c73d6fd" />
+</p>
+<p>
+<img width="671" height="524" alt="image" src="https://github.com/user-attachments/assets/e2c4d8c7-2355-4497-ad2b-2c8f65f655e6" />
 </p>
 
 *Further down, you can search for the game title you want to check the current box art and Discord asset registration status for.
