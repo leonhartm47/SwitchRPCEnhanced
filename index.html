@@ -840,13 +840,25 @@
     .boxart-modal {
       max-width: 650px;
     }
+	
+	.boxart-modal .modal-header {
+    margin-bottom: 10px;
+	}
 
-    .boxart-intro {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-      margin: 0 0 15px;
-    }
+	.boxart-modal .modal-header h2 {
+		font-size: 17px;
+	}
+
+	.boxart-intro {
+		color: var(--muted);
+		font-size: 11px;
+		line-height: 1.35;
+		margin: 0 0 8px;
+	}
+
+	.boxart-intro p {
+		margin: 4px 0;
+	}
 
     .boxart-toolbar {
       display: flex;
@@ -1023,6 +1035,98 @@
     outline: none !important;
     box-shadow: none !important;
   }
+  
+	/* Discord Rich Presence asset capacity panel */
+	.boxart-capacity {
+		margin: 8px 0;
+		padding: 10px;
+		background: rgba(255, 255, 255, 0.035);
+		border: 1px solid rgba(255, 255, 255, 0.10);
+		border-radius: 10px;
+	}
+
+	.boxart-capacity h3 {
+		margin: 0 0 7px;
+		font-size: 15px;
+	}
+
+	.boxart-capacity-stats {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 6px;
+	}
+
+	.boxart-capacity-stats > div {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 2px;
+		padding: 6px;
+		background: rgba(255, 255, 255, 0.045);
+		border: 1px solid rgba(255, 255, 255, 0.07);
+		border-radius: 8px;
+		min-width: 0;
+	}
+
+	.boxart-capacity-stats strong {
+		font-size: 18px;
+		line-height: 1.2;
+		font-weight: 700;
+	}
+
+	.boxart-capacity-stats span {
+		font-size: 10px;
+		color: #aab4c5;
+	}
+
+	.boxart-capacity-bar {
+		height: 5px;
+		margin-top: 7px;
+		overflow: hidden;
+		background: rgba(255, 255, 255, 0.10);
+		border-radius: 10px;
+	}
+
+	#boxart-capacity-fill {
+		width: 0;
+		height: 100%;
+		background: #36a269;
+		border-radius: 10px;
+		transition: width 0.3s ease;
+	}
+
+	#boxart-capacity-message {
+		margin-top: 5px;
+		font-size: 10px;
+		line-height: 1.3;
+		color: #9ba8bb;
+	}
+
+	@media (max-width: 600px) {
+		.boxart-capacity {
+			padding: 9px;
+		}
+
+		.boxart-capacity-stats {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	
+	/* Reduce spacing around the artwork controls */
+	.boxart-toolbar {
+		margin: 8px 0;
+		gap: 8px;
+	}
+
+	.boxart-status-heading {
+		margin: 10px 0 6px;
+	}
+
+	.boxart-search {
+		margin: 6px 0 8px;
+	}
+	
   </style>
 </head>
 
@@ -1299,6 +1403,40 @@
           Smaller images may not be accepted by Discord but will be fine locally.
         </p>
       </div>
+	  
+	<div class="boxart-capacity" id="boxart-capacity">
+		<h3>Discord Rich Presence Asset Capacity</h3>
+
+		<div class="boxart-capacity-stats">
+			<div>
+				<strong id="boxart-default-count">0</strong>
+				<span>Default console assets</span>
+			</div>
+
+			<div>
+				<strong id="boxart-user-count">0</strong>
+				<span>User-registered assets</span>
+			</div>
+
+			<div>
+				<strong id="boxart-total-count">0 / 300</strong>
+				<span>Total registered</span>
+			</div>
+
+			<div>
+				<strong id="boxart-remaining-count">300</strong>
+				<span>Slots remaining</span>
+			</div>
+		</div>
+
+		<div class="boxart-capacity-bar">
+			<div id="boxart-capacity-fill"></div>
+		</div>
+
+		<div id="boxart-capacity-message">
+			Loading asset capacity...
+		</div>
+	</div>
 
       <div class="boxart-toolbar">
         <button id="import-boxart">＋ Add Game Cover</button>
@@ -2676,6 +2814,8 @@ function matchesSearch(game, q) {
       }
 
       renderBoxArtList(result.files || [], result.inventory || {});
+	  
+	  renderArtworkCapacity(result.inventory && result.inventory.capacity);
 
       const games = result.inventory && result.inventory.games
         ? result.inventory.games
@@ -2701,6 +2841,72 @@ function matchesSearch(game, q) {
         ipcRenderer.send('getBoxArtFiles');
       }
     });
+
+	function renderArtworkCapacity(capacity) {
+    if (!capacity) return;
+
+    document.getElementById('boxart-default-count').textContent =
+        capacity.defaultCount;
+
+    document.getElementById('boxart-user-count').textContent =
+        capacity.userRegisteredCount;
+
+    document.getElementById('boxart-total-count').textContent =
+        capacity.totalCount + ' / ' + capacity.limit;
+
+    document.getElementById('boxart-remaining-count').textContent =
+        capacity.remaining;
+
+    const usage = Math.min(
+        100,
+        (capacity.totalCount / capacity.limit) * 100
+    );
+
+    document.getElementById('boxart-capacity-fill').style.width =
+        usage + '%';
+
+    const capacityFill = document.getElementById('boxart-capacity-fill');
+
+    capacityFill.style.background =
+        capacity.totalCount > capacity.limit
+            ? '#dc4545'
+            : capacity.totalCount >= capacity.limit
+                ? '#e09b32'
+                : '#36a269';
+
+    const capacityMessage =
+        document.getElementById('boxart-capacity-message');
+
+	if (capacity.warningType === 'invalid') {
+    capacityMessage.textContent =
+        'Warning: The configured Discord asset limit is invalid. ' +
+        'The application has defaulted to ' + capacity.defaultLimit +
+        '. Please check MAX_DISCORD_ASSETS_CONFIG in index.js.';
+
+    capacityMessage.style.color = '#dc4545';
+
+	} else if (capacity.warningType === 'unusual') {
+		capacityMessage.textContent =
+			'Warning: The configured Discord asset limit is higher than the currently expected limit of ' +
+			capacity.defaultLimit + '. Please double-check the configuration in index.js.';
+
+		capacityMessage.style.color = '#e09b32';
+
+	} else if (capacity.totalCount > capacity.limit) {
+		capacityMessage.textContent =
+			'Warning: The registered asset count exceeds the configured limit. ' +
+			'Please check the configuration in index.js.';
+
+		capacityMessage.style.color = '#dc4545';
+
+	} else {
+		capacityMessage.textContent =
+			'Counts reflect assets recorded locally in this application. ' +
+			'Uploads are not verified against Discord Developer Portal.';
+
+		capacityMessage.style.color = '';
+	}
+}
 
     function renderArtworkGameStatuses(games) {
       const container = document.getElementById('boxart-game-status');
