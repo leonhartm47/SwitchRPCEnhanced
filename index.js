@@ -2,7 +2,35 @@
 // SwitchRPCEnhanced
 // Custom games and Discord asset records are stored in Program's AppData folder.
 
+// Discord application configuration.
 const DISCORD_APP_ID = '1571385607022710894';
+
+// Maximum number of Rich Presence Art Assets allowed per Discord application.
+// Change this value only if Discord changes its asset limit.
+const MAX_DISCORD_ASSETS_CONFIG = '300';
+
+// Internal fallback used if the configured value is invalid.
+const DEFAULT_DISCORD_ASSET_LIMIT = 300;
+
+let MAX_DISCORD_ASSETS = Number(MAX_DISCORD_ASSETS_CONFIG);
+let DISCORD_ASSET_LIMIT_WARNING = false;
+let DISCORD_ASSET_LIMIT_WARNING_TYPE = '';
+
+if (
+    !Number.isSafeInteger(MAX_DISCORD_ASSETS) ||
+    MAX_DISCORD_ASSETS <= 0
+) {
+    console.warn('Invalid Discord asset limit. Falling back to default.');
+
+    MAX_DISCORD_ASSETS = DEFAULT_DISCORD_ASSET_LIMIT;
+    DISCORD_ASSET_LIMIT_WARNING = true;
+    DISCORD_ASSET_LIMIT_WARNING_TYPE = 'invalid';
+} else if (MAX_DISCORD_ASSETS > DEFAULT_DISCORD_ASSET_LIMIT) {
+    console.warn('Configured Discord asset limit exceeds the expected limit.');
+
+    DISCORD_ASSET_LIMIT_WARNING = true;
+    DISCORD_ASSET_LIMIT_WARNING_TYPE = 'unusual';
+}
 
 const fs = require('fs');
 const path = require('path');
@@ -41,6 +69,32 @@ const DEFAULT_DISCORD_ASSETS = [
 ];
 
 const CONSOLE_ARTWORK_KEYS = new Set(DEFAULT_DISCORD_ASSETS);
+
+function getDiscordAssetCapacity() {
+    const defaultAssets = new Set(DEFAULT_DISCORD_ASSETS);
+
+    const allAssets = new Set([
+        ...DEFAULT_DISCORD_ASSETS,
+        ...discordAssets
+    ]);
+
+    const userRegisteredCount = Array.from(allAssets)
+        .filter(asset => !defaultAssets.has(asset))
+        .length;
+
+    const totalCount = allAssets.size;
+
+	return {
+		defaultCount: defaultAssets.size,
+		userRegisteredCount,
+		totalCount,
+		remaining: Math.max(0, MAX_DISCORD_ASSETS - totalCount),
+		limit: MAX_DISCORD_ASSETS,
+		defaultLimit: DEFAULT_DISCORD_ASSET_LIMIT,
+		configurationWarning: DISCORD_ASSET_LIMIT_WARNING,
+		warningType: DISCORD_ASSET_LIMIT_WARNING_TYPE
+	};
+}
 
 const NSO_CONSOLE_KEYS = new Set([
     'nes', 'snes', 'gameboy', 'gba', 'n64',
@@ -709,7 +763,11 @@ function getArtworkInventory() {
 
 function sendArtworkData(sender) {
     if (sender && !sender.isDestroyed()) {
-        sender.send('artworkManagerData', getArtworkInventory());
+        const inventory = getArtworkInventory();
+
+		inventory.capacity = getDiscordAssetCapacity();
+
+        sender.send('artworkManagerData', inventory);
     }
 }
 
@@ -1002,6 +1060,9 @@ ipcMain.on('getBoxArtFiles', event => {
 
         const files = getGameBoxArtFiles();
         const inventory = getArtworkInventory();
+        
+		// Include Discord Rich Presence asset capacity information.
+        inventory.capacity = getDiscordAssetCapacity();
 
         console.log(
             'Artwork inventory games:',
@@ -1153,6 +1214,24 @@ ipcMain.on('registerDiscordAsset', (event, value) => {
         event.sender.send('artworkActionResult', {
             success: false,
             message: `${assetName} is already in your Discord asset list.`
+        });
+        return;
+    }
+	
+	// Check whether the Discord asset capacity has been reached.
+	if (getDiscordAssetCapacity().totalCount >= MAX_DISCORD_ASSETS) {
+		event.sender.send('artworkActionResult', {
+			success: false,
+			message: 'Discord Rich Presence asset limit reached (300). Remove an existing registration before adding another.'
+		});
+		return;
+	}
+
+    // Check whether the Discord asset capacity has been reached.
+    if (new Set(discordAssets).size >= MAX_DISCORD_ASSETS) {
+        event.sender.send('artworkActionResult', {
+            success: false,
+            message: 'Discord Rich Presence asset limit reached (300). Remove an existing registration before adding another.'
         });
         return;
     }
