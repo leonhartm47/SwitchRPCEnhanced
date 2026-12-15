@@ -1,4 +1,5 @@
 theme: jekyll-theme-slate
+show_downloads: true
 exclude:
   - index.html
   - error.html
