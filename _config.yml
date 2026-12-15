@@ -1,0 +1,5 @@
+exclude:
+  - index.html
+  - error.html
+  - no-server.html
+  - update.html
