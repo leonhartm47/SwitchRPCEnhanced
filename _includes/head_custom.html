@@ -7,27 +7,18 @@
   #contents + ul {
     display: none;
   }
-
-  /* Hide default nav until the custom TOC finishes building */
-  #site-nav:not(.toc-ready) .nav-list {
-    visibility: hidden;
-  }
 </style>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const siteNav = document.getElementById("site-nav");
+  function buildSidebarTOC() {
     const navList = document.querySelector("#site-nav .nav-list");
     const headings = document.querySelectorAll("#main-content h2, #main-content h3");
 
-    if (!navList || !headings.length) {
-      if (siteNav) siteNav.classList.add("toc-ready");
-      return;
-    }
+    if (!navList || !headings.length) return;
 
     navList.innerHTML = "";
 
-    // Top link that scrolls all the way to the top of the page (showing the download bar)
+    // Top link that scrolls all the way to the top of the page
     const topLi = document.createElement("li");
     topLi.className = "nav-list-item";
     const topA = document.createElement("a");
@@ -71,7 +62,11 @@
       li.appendChild(a);
       navList.appendChild(li);
     });
+  }
 
-    if (siteNav) siteNav.classList.add("toc-ready");
-  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", buildSidebarTOC);
+  } else {
+    buildSidebarTOC();
+  }
 </script>
