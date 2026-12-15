@@ -3,13 +3,23 @@
   #contents + ul {
     display: none;
   }
+
+  /* Hide default nav until the custom TOC finishes building */
+  #site-nav:not(.toc-ready) .nav-list {
+    visibility: hidden;
+  }
 </style>
 
 <script>
-  window.addEventListener("load", function () {
+  document.addEventListener("DOMContentLoaded", function () {
+    const siteNav = document.getElementById("site-nav");
     const navList = document.querySelector("#site-nav .nav-list");
     const headings = document.querySelectorAll("#main-content h2, #main-content h3");
-    if (!navList || !headings.length) return;
+
+    if (!navList || !headings.length) {
+      if (siteNav) siteNav.classList.add("toc-ready");
+      return;
+    }
 
     navList.innerHTML = "";
 
@@ -42,5 +52,7 @@
       li.appendChild(a);
       navList.appendChild(li);
     });
+
+    if (siteNav) siteNav.classList.add("toc-ready");
   });
 </script>
