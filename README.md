@@ -1,4 +1,5 @@
 <meta name="google-site-verification" content="hCLeCEwFxdffxKb1xQ8Mw4041mGeK6gohSrPZoizDSk" />
+
 # SwitchRPCEnhanced
 
 ### An enhanced Nintendo Switch/Switch 2 Discord integration available for Linux, macOS, and Windows, now with an updated game list.
