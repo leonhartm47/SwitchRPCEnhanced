@@ -12,7 +12,17 @@ Discord allows up to 300 Rich Presence Art Assets to be uploaded to each applica
 
 The expected filenames and Discord asset keys can be found by opening the *Game Box Art Manager* and searching for individual game titles. This is explained further in the screenshots below.
 
-## 
+## Contents
+
+- [Overview](#overview)
+- [Explanation](#explanation)
+- [Project History](#project-history)
+- [Screenshots](#screenshots)
+- [Currently Available Build Types](#currently-available-build-types)
+- [Building from source](#building-from-source)
+- [Credits](#credits)
+
+## Overview
 
 SwitchRPCEnhanced builds upon the original concept of manually setting Nintendo Switch activity through Discord Rich Presence. It does not directly interact with Nintendo's APIs, instead operating as a standalone application and keeping as much of its functionality and data on the user's own system as possible.
 
