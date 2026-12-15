@@ -1,4 +1,8 @@
 <style>
+  html {
+    scroll-behavior: smooth;
+  }
+
   #contents,
   #contents + ul {
     display: none;
@@ -22,6 +26,21 @@
     }
 
     navList.innerHTML = "";
+
+    // Top link that scrolls all the way to the top of the page (showing the download bar)
+    const topLi = document.createElement("li");
+    topLi.className = "nav-list-item";
+    const topA = document.createElement("a");
+    topA.href = "#";
+    topA.className = "nav-list-link";
+    topA.textContent = "SwitchRPCEnhanced";
+    topA.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.replaceState(null, "", window.location.pathname);
+    });
+    topLi.appendChild(topA);
+    navList.appendChild(topLi);
 
     headings.forEach(function (heading, index) {
       const text = heading.textContent.replace(/^#\s*/, "").replace(/:$/, "").trim();
