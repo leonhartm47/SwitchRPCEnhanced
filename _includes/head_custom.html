@@ -1,5 +1,12 @@
+<style>
+  #contents,
+  #contents + ul {
+    display: none;
+  }
+</style>
+
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
+  window.addEventListener("load", function () {
     const navList = document.querySelector("#site-nav .nav-list");
     const headings = document.querySelectorAll("#main-content h2, #main-content h3");
     if (!navList || !headings.length) return;
@@ -9,12 +16,11 @@
     headings.forEach(function (heading, index) {
       const text = heading.textContent.replace(/^#\s*/, "").replace(/:$/, "").trim();
 
-      // Skip Contents, the first intro tagline, and the long copyright line
       if (
         !heading.id ||
         heading.id === "contents" ||
         index === 0 ||
-        text.startsWith("Copyright 2018")
+        text.indexOf("Copyright 2018") === 0
       ) {
         return;
       }
