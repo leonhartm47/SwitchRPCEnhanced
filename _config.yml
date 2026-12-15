@@ -13,6 +13,9 @@ aux_links:
   "View on GitHub":
     - "https://github.com/leonhartm47/SwitchRPCEnhanced"
 
+# Opens all aux_links in a new tab/window
+aux_links_new_tab: true
+
 exclude:
   - index.html
   - error.html
