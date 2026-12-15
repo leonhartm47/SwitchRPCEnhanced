@@ -1,3 +1,4 @@
+theme: jekyll-theme-slate
 exclude:
   - index.html
   - error.html
