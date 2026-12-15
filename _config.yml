@@ -1,8 +1,16 @@
-remote_theme: dracula/gh-pages
+remote_theme: just-the-docs/just-the-docs
 plugins:
   - jekyll-remote-theme
+  - jekyll-github-metadata
 
-show_downloads: true
+color_scheme: dark
+search_enabled: true
+
+aux_links:
+  "Download Latest Release":
+    - "https://github.com/leonhartm47/SwitchRPCEnhanced/releases/latest"
+  "View on GitHub":
+    - "https://github.com/leonhartm47/SwitchRPCEnhanced"
 
 exclude:
   - index.html
