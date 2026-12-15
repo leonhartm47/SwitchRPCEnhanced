@@ -6,8 +6,18 @@
 
     navList.innerHTML = "";
 
-    headings.forEach(function (heading) {
-      if (!heading.id || heading.id === "contents") return;
+    headings.forEach(function (heading, index) {
+      const text = heading.textContent.replace(/^#\s*/, "").replace(/:$/, "").trim();
+
+      // Skip Contents, the first intro tagline, and the long copyright line
+      if (
+        !heading.id ||
+        heading.id === "contents" ||
+        index === 0 ||
+        text.startsWith("Copyright 2018")
+      ) {
+        return;
+      }
 
       const li = document.createElement("li");
       li.className = "nav-list-item";
@@ -15,7 +25,7 @@
       const a = document.createElement("a");
       a.href = "#" + heading.id;
       a.className = "nav-list-link";
-      a.textContent = heading.textContent.replace(/^#\s*/, "").trim();
+      a.textContent = text;
 
       if (heading.tagName === "H3") {
         a.style.paddingLeft = "2.25rem";
