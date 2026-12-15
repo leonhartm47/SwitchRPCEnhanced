@@ -1,5 +1,9 @@
-theme: jekyll-theme-slate
+remote_theme: dracula/gh-pages
+plugins:
+  - jekyll-remote-theme
+
 show_downloads: true
+
 exclude:
   - index.html
   - error.html
