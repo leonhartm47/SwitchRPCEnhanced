@@ -1,0 +1,30 @@
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const navList = document.querySelector("#site-nav .nav-list");
+    const headings = document.querySelectorAll("#main-content h2, #main-content h3");
+    if (!navList || !headings.length) return;
+
+    navList.innerHTML = "";
+
+    headings.forEach(function (heading) {
+      if (!heading.id || heading.id === "contents") return;
+
+      const li = document.createElement("li");
+      li.className = "nav-list-item";
+
+      const a = document.createElement("a");
+      a.href = "#" + heading.id;
+      a.className = "nav-list-link";
+      a.textContent = heading.textContent.replace(/^#\s*/, "").trim();
+
+      if (heading.tagName === "H3") {
+        a.style.paddingLeft = "2.25rem";
+        a.style.fontSize = "0.85em";
+        a.style.opacity = "0.85";
+      }
+
+      li.appendChild(a);
+      navList.appendChild(li);
+    });
+  });
+</script>
