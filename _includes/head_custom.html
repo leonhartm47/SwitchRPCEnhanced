@@ -1,72 +1,23 @@
 <style>
-  html {
-    scroll-behavior: smooth;
-  }
-
-  #contents,
-  #contents + ul {
-    display: none;
-  }
+  html { scroll-behavior: smooth; }
+  #contents, #contents + ul { display: none; }
 </style>
 
 <script>
-  function buildSidebarTOC() {
-    const navList = document.querySelector("#site-nav .nav-list");
-    const headings = document.querySelectorAll("#main-content h2, #main-content h3");
+document.addEventListener("DOMContentLoaded", function() {
+  var nav = document.querySelector("#site-nav .nav-list");
+  var items = document.querySelectorAll("#main-content h2, #main-content h3");
+  if (!nav || !items.length) return;
 
-    if (!navList || !headings.length) return;
+  nav.innerHTML = '<li class="nav-list-item"><a href="#" class="nav-list-link" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">SwitchRPCEnhanced</a></li>';
 
-    navList.innerHTML = "";
+  for (var i = 0; i < items.length; i++) {
+    var h = items[i];
+    var txt = h.textContent.replace("#", "").replace(":", "").trim();
+    if (!h.id || h.id === "contents" || i === 0 || txt.indexOf("Copyright") === 0) continue;
 
-    // Top link that scrolls all the way to the top of the page
-    const topLi = document.createElement("li");
-    topLi.className = "nav-list-item";
-    const topA = document.createElement("a");
-    topA.href = "#";
-    topA.className = "nav-list-link";
-    topA.textContent = "SwitchRPCEnhanced";
-    topA.addEventListener("click", function (e) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      history.replaceState(null, "", window.location.pathname);
-    });
-    topLi.appendChild(topA);
-    navList.appendChild(topLi);
-
-    headings.forEach(function (heading, index) {
-      const text = heading.textContent.replace(/^#\s*/, "").replace(/:$/, "").trim();
-
-      if (
-        !heading.id ||
-        heading.id === "contents" ||
-        index === 0 ||
-        text.indexOf("Copyright 2018") === 0
-      ) {
-        return;
-      }
-
-      const li = document.createElement("li");
-      li.className = "nav-list-item";
-
-      const a = document.createElement("a");
-      a.href = "#" + heading.id;
-      a.className = "nav-list-link";
-      a.textContent = text;
-
-      if (heading.tagName === "H3") {
-        a.style.paddingLeft = "2.25rem";
-        a.style.fontSize = "0.85em";
-        a.style.opacity = "0.85";
-      }
-
-      li.appendChild(a);
-      navList.appendChild(li);
-    });
+    var style = h.tagName === "H3" ? ' style="padding-left:2.25rem;font-size:0.85em;opacity:0.85;"' : '';
+    nav.innerHTML += '<li class="nav-list-item"><a href="#' + h.id + '" class="nav-list-link"' + style + '>' + txt + '</a></li>';
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", buildSidebarTOC);
-  } else {
-    buildSidebarTOC();
-  }
+});
 </script>
