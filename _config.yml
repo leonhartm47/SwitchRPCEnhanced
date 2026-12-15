@@ -5,7 +5,7 @@ plugins:
 
 color_scheme: dark
 nav_enabled: false
-search_enabled: true
+search_enabled: false
 
 aux_links:
   "Download Latest Release":
