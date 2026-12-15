@@ -88,9 +88,9 @@ SwitchRPCEnhanced has since evolved in its own direction, building upon the foun
 <img width="671" height="524" alt="image" src="https://github.com/user-attachments/assets/e2c4d8c7-2355-4497-ad2b-2c8f65f655e6" />
 </p>
 
-*Further down, you can search for the game title you want to check the current box art and Discord asset registration status for.
+*Further down, you can search for the game title you want to check the current box art and Discord asset registration status for.*
 
-By default, the application displays the relevant console artwork as a fallback when a game's box art is unavailable. However, if you've imported box art for that specific game into the correct folder `assets/Game Box Arts` and the filename matches the expected naming convention, it will automatically be detected and displayed as the game's local artwork.*
+*By default, the application displays the relevant console artwork as a fallback when a game's box art is unavailable. However, if you've imported box art for that specific game into the correct folder `assets/Game Box Arts` and the filename matches the expected naming convention, it will automatically be detected and displayed as the game's local artwork.*
 
 *For Discord you can choose to either keep the standard console image or if the box art has been uploaded already to the "[Discord Developer Portal](https://discord.com/developers/home)" under the name shown next to the "Discord asset key", you can click the "Register Discord Asset" button to override the default console image and allow it to use the Discord asset image instead.  Where it says "Discord image" it shows what the current image is set to show on Discord when you use the feature... don't worry if you register one which isn't already added to the portal it'll fallback anyway to the console image, just you'll need to upload the correct box art as an asset for it to show on Discord.*
 <p>
