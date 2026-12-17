@@ -6,7 +6,7 @@
   "scripts": {
     "start": "electron index.js",
     "package": "",
-    "build": "electron-packager . SwitchRPCEnhanced --overwrite --icon=build/icon.ico --out=dist --electronVersion 11.5.0"
+    "build": "electron-packager . SwitchRPCEnhanced --overwrite --icon=build/icon.ico --out=dist --electronVersion 11.5.0 --ignore=\"^/_includes\" --ignore=\"^/_config\\.yml\" --ignore=\"^/README\\.md\""
   },
   "repository": {
     "type": "git",
