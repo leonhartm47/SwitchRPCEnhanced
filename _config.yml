@@ -1,3 +1,7 @@
+title: SwitchRPCEnhanced
+logo: "/build/icon.png"
+favicon_ico: "/build/icon.ico"
+
 remote_theme: just-the-docs/just-the-docs
 plugins:
   - jekyll-remote-theme
