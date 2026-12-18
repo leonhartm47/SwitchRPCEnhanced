@@ -7,9 +7,16 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-  var nav = document.querySelector("#site-nav .nav-list");
+  var siteNav = document.querySelector("#site-nav");
   var items = document.querySelectorAll("#main-content h2, #main-content h3");
-  if (!nav || !items.length) return;
+  if (!siteNav || !items.length) return;
+
+  var nav = siteNav.querySelector(".nav-list");
+  if (!nav) {
+    nav = document.createElement("ul");
+    nav.className = "nav-list";
+    siteNav.appendChild(nav);
+  }
 
   nav.innerHTML = '<li class="nav-list-item"><a href="#" class="nav-list-link" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Top</a></li>';
 
