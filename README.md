@@ -1,4 +1,7 @@
-# SwitchRPCEnhanced
+<h1>
+  <img src="build/icon.png" alt="SwitchRPCEnhanced Icon" width="40" height="40" style="vertical-align: middle; margin-right: 10px;">
+  SwitchRPCEnhanced
+</h1>
 
 ### An enhanced Nintendo Switch/Switch 2 Discord integration available for Linux, macOS, and Windows, now with an updated game list.
 
