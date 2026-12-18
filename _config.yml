@@ -1,13 +1,14 @@
 title: SwitchRPCEnhanced
-logo: "/build/icon.png"
-favicon_ico: "/build/icon.ico"
-
-remote_theme: just-the-docs/just-the-docs
+description: Discord Rich Presence integration for Nintendo Switch/Switch 2
+remote_theme: just-the-docs/just-the-docs@v0.10.1
 plugins:
   - jekyll-remote-theme
   - jekyll-github-metadata
 
 color_scheme: dark
+logo: "/build/icon.png"
+favicon_ico: "/build/icon.ico"
+
 nav_enabled: true
 search_enabled: false
 
