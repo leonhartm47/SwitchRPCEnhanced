@@ -7,36 +7,37 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-  // Open external links inside #main-content in a new tab
-  var readmeLinks = document.querySelectorAll('#main-content a[href^="http"]');
-  for (var j = 0; j < readmeLinks.length; j++) {
-    if (readmeLinks[j].hostname !== window.location.hostname) {
-      readmeLinks[j].setAttribute('target', '_blank');
-      readmeLinks[j].setAttribute('rel', 'noopener noreferrer');
+  // 1. Build custom sidebar navigation
+  var siteNav = document.querySelector("#site-nav");
+  var items = document.querySelectorAll("#main-content h2, #main-content h3");
+  if (siteNav && items.length) {
+    var nav = siteNav.querySelector(".nav-list");
+    if (!nav) {
+      nav = document.createElement("ul");
+      nav.className = "nav-list";
+      siteNav.appendChild(nav);
+    }
+
+    nav.innerHTML = '<li class="nav-list-item"><a href="#" class="nav-list-link" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Top</a></li>';
+
+    for (var i = 0; i < items.length; i++) {
+      var h = items[i];
+      var txt = h.textContent.replace("#", "").replace(":", "").trim();
+      if (!h.id || h.id === "contents" || i === 0 || txt.indexOf("Copyright") === 0) continue;
+
+      var style = h.tagName === "H3" ? ' style="padding-left:2.25rem;font-size:0.85em;opacity:0.85;"' : '';
+      nav.innerHTML += '<li class="nav-list-item"><a href="#' + h.id + '" class="nav-list-link"' + style + '>' + txt + '</a></li>';
     }
   }
 
-  // Build custom sidebar navigation
-  var siteNav = document.querySelector("#site-nav");
-  var items = document.querySelectorAll("#main-content h2, #main-content h3");
-  if (!siteNav || !items.length) return;
-
-  var nav = siteNav.querySelector(".nav-list");
-  if (!nav) {
-    nav = document.createElement("ul");
-    nav.className = "nav-list";
-    siteNav.appendChild(nav);
-  }
-
-  nav.innerHTML = '<li class="nav-list-item"><a href="#" class="nav-list-link" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Top</a></li>';
-
-  for (var i = 0; i < items.length; i++) {
-    var h = items[i];
-    var txt = h.textContent.replace("#", "").replace(":", "").trim();
-    if (!h.id || h.id === "contents" || i === 0 || txt.indexOf("Copyright") === 0) continue;
-
-    var style = h.tagName === "H3" ? ' style="padding-left:2.25rem;font-size:0.85em;opacity:0.85;"' : '';
-    nav.innerHTML += '<li class="nav-list-item"><a href="#' + h.id + '" class="nav-list-link"' + style + '>' + txt + '</a></li>';
+  // 2. Open external links in #main-content in a new tab
+  var readmeLinks = document.querySelectorAll("#main-content a[href]");
+  for (var j = 0; j < readmeLinks.length; j++) {
+    var href = readmeLinks[j].getAttribute("href");
+    if (href && href.charAt(0) !== "#" && readmeLinks[j].hostname !== window.location.hostname) {
+      readmeLinks[j].setAttribute("target", "_blank");
+      readmeLinks[j].setAttribute("rel", "noopener noreferrer");
+    }
   }
 });
 </script>
