@@ -7,36 +7,38 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-  // 1. Build custom sidebar navigation
   var siteNav = document.querySelector("#site-nav");
   var items = document.querySelectorAll("#main-content h2, #main-content h3");
-  if (siteNav && items.length) {
-    var nav = siteNav.querySelector(".nav-list");
-    if (!nav) {
-      nav = document.createElement("ul");
-      nav.className = "nav-list";
-      siteNav.appendChild(nav);
-    }
+  if (!siteNav || !items.length) return;
 
-    nav.innerHTML = '<li class="nav-list-item"><a href="#" class="nav-list-link" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Top</a></li>';
-
-    for (var i = 0; i < items.length; i++) {
-      var h = items[i];
-      var txt = h.textContent.replace("#", "").replace(":", "").trim();
-      if (!h.id || h.id === "contents" || i === 0 || txt.indexOf("Copyright") === 0) continue;
-
-      var style = h.tagName === "H3" ? ' style="padding-left:2.25rem;font-size:0.85em;opacity:0.85;"' : '';
-      nav.innerHTML += '<li class="nav-list-item"><a href="#' + h.id + '" class="nav-list-link"' + style + '>' + txt + '</a></li>';
-    }
+  var nav = siteNav.querySelector(".nav-list");
+  if (!nav) {
+    nav = document.createElement("ul");
+    nav.className = "nav-list";
+    siteNav.appendChild(nav);
   }
 
-  // 2. Open external links in #main-content in a new tab
-  var readmeLinks = document.querySelectorAll("#main-content a[href]");
-  for (var j = 0; j < readmeLinks.length; j++) {
-    var href = readmeLinks[j].getAttribute("href");
-    if (href && href.charAt(0) !== "#" && readmeLinks[j].hostname !== window.location.hostname) {
-      readmeLinks[j].setAttribute("target", "_blank");
-      readmeLinks[j].setAttribute("rel", "noopener noreferrer");
+  nav.innerHTML = '<li class="nav-list-item"><a href="#" class="nav-list-link" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false;">Top</a></li>';
+
+  for (var i = 0; i < items.length; i++) {
+    var h = items[i];
+    var txt = h.textContent.replace("#", "").replace(":", "").trim();
+    if (!h.id || h.id === "contents" || i === 0 || txt.indexOf("Copyright") === 0) continue;
+
+    var style = h.tagName === "H3" ? ' style="padding-left:2.25rem;font-size:0.85em;opacity:0.85;"' : '';
+    nav.innerHTML += '<li class="nav-list-item"><a href="#' + h.id + '" class="nav-list-link"' + style + '>' + txt + '</a></li>';
+  }
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var links = document.querySelectorAll("#main-content a");
+  for (var i = 0; i < links.length; i++) {
+    var href = links[i].getAttribute("href");
+    if (href && href.indexOf("http") === 0 && links[i].hostname !== window.location.hostname) {
+      links[i].target = "_blank";
+      links[i].rel = "noopener noreferrer";
     }
   }
 });
