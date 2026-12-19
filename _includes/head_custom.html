@@ -7,6 +7,16 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
+  // Open external links inside #main-content in a new tab
+  var readmeLinks = document.querySelectorAll('#main-content a[href^="http"]');
+  for (var j = 0; j < readmeLinks.length; j++) {
+    if (readmeLinks[j].hostname !== window.location.hostname) {
+      readmeLinks[j].setAttribute('target', '_blank');
+      readmeLinks[j].setAttribute('rel', 'noopener noreferrer');
+    }
+  }
+
+  // Build custom sidebar navigation
   var siteNav = document.querySelector("#site-nav");
   var items = document.querySelectorAll("#main-content h2, #main-content h3");
   if (!siteNav || !items.length) return;
